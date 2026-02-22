@@ -187,6 +187,9 @@ async function startServer() {
   const app = express();
   app.use(express.json());
 
+  // Serve static files (images)
+  app.use('/img', express.static(path.join(__dirname, 'img')));
+
   // API Routes
   app.get("/api/products", (req, res) => {
     const products = db.prepare("SELECT * FROM products ORDER BY created_at DESC").all();
